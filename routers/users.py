@@ -23,6 +23,7 @@ def get_users(user:schemas.UserCreate ,db :Session = Depends(get_db)):
     if db.query(models.Users).filter(models.Users.email==user.email).first():
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,
                             detail=f"User with email '{user.email}' already exists")
+
     db.add(new_user)
     db.commit()
     db.refresh(new_user)
