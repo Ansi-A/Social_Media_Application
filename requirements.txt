@@ -10,3 +10,6 @@ pydantic-settings
 python-multipart
 email-validator
 pwdlib
+streamlit
+requests
+

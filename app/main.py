@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 #models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
-origins = ["http://localhost:3000"]
+origins = ["http://localhost:4000"]
 
 app.add_middleware(
     CORSMiddleware,

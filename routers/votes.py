@@ -25,11 +25,13 @@ def vote(vote:schemas.Vote,db:Session=Depends(get_db),current_user:int=Depends(o
             new_vote_count=db.query(models.Post).filter(models.Post.id==vote.post_id).first()
             if not new_vote_count:
                 raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"post with id '{vote.post_id}' does not exist")
-            new_vote_count.vote_count+=1
-
+            # posts table in this repo does not store vote_count; votes are derived via join.
+            # Vote counting is handled in GET /posts/ query.
+            
             db.add(new_vote)
             db.commit()
             return new_vote
+
     else:
         if not find_vode:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"vote does not exist")
@@ -37,10 +39,11 @@ def vote(vote:schemas.Vote,db:Session=Depends(get_db),current_user:int=Depends(o
                 find_vote_count=db.query(models.Post).filter(models.Post.id==vote.post_id).first()
                 if not find_vote_count:
                     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"post with id '{vote.post_id}' does not exist")
-                find_vote_count.vote_count-=1
+                # votes are derived via join; no vote_count column on posts.
                 db.delete(find_vode)
                 db.commit()
                 return Response(status_code=status.HTTP_204_NO_CONTENT)
+
 
     
     
